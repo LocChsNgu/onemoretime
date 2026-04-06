@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap" rel="stylesheet">
+</head>
+<body style="background:white; display:flex; justify-content:center; align-items:center; height:100vh; font-family:'Roboto Mono', monospace;">
+  <div id="text" style="max-width:600px; text-align:left; font-size:18px;"></div>
+
+<script>
+  const message = "Đây là lời nhắn 1 của bạn... Trung Quân hehe";
+  let i = 0;
+
+  function typeEffect() {
+    if (i < message.length) {
+      document.getElementById("text").innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typeEffect, 40);
+    }
+  }
+
+  typeEffect();
+</script>
+
+</body>
+</html>

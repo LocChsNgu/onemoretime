@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap" rel="stylesheet">
+</head>
+<body style="background:white; display:flex; justify-content:center; align-items:center; height:100vh; font-family:'Roboto Mono', monospace;">
+  <div style="max-width:600px; text-align:left;">
+    <h2 id="title"></h2>
+    <div id="content"></div>
+  </div>
+
+<script>
+  const title = "Gửi bạn";
+  const message = "Một lần nữa nhé mọi người! \nIt's coming";
+  let i = 0;
+  let j = 0;
+
+  function typeTitle() {
+    if (i < title.length) {
+      document.getElementById("title").innerHTML += title.charAt(i);
+      i++;
+      setTimeout(typeTitle, 60);
+    } else {
+      setTimeout(typeContent, 300);
+    }
+  }
+
+  function typeContent() {
+    if (j < message.length) {
+      document.getElementById("content").innerHTML += 
+        message.charAt(j) === "\n" ? "<br>" : message.charAt(j);
+      j++;
+      setTimeout(typeContent, 40);
+    }
+  }
+
+  typeTitle();
+</script>
+
+</body>
+</html>
